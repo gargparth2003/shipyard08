@@ -33,11 +33,13 @@
 | Type checking and production build | PASSED | Strict TypeScript and Vite build |
 | Accessibility checks | PASSED | Axe scanned five views and two modal workflows |
 | Responsive verification | PASSED | Six requested widths |
+| Lighthouse targets | PASSED | Isolated mobile lab run scored 100 performance and 100 accessibility |
 | Actual dependency scan | PASSED | npm audit reported 0 findings |
 | Secret scan | PASSED | Gitleaks working tree review and CI history gate |
+| Image and infrastructure scanning | PASSED | Hardened image reported 0 findings. Reference residuals are tracked in DevSecOps. |
 | Threat model | PASSED | [Threat model](THREAT_MODEL.md) |
 | GitHub Actions configuration | PASSED | Build, tests, scan, SBOM, infra validation and release artifact workflow |
-| Verified CI results | BLOCKED | Awaiting hosted verification |
+| Verified CI results | PASSED | [Application, security, and infrastructure jobs](https://github.com/gargparth2003/shipyard08/actions/runs/49023598011) |
 | Terraform examples | PASSED | Three validated reference configurations |
 | Kubernetes manifests and Helm chart | PASSED | Render and local install, probes, Service and rollback |
 | Dockerfile and local lab | PASSED | Locally verified health and version |
@@ -48,10 +50,10 @@
 
 | Requirement | Status | Evidence |
 | --- | --- | --- |
-| Public GitHub repository and confirmed source | BLOCKED | Awaiting publication |
-| Eligible free public hosting | BLOCKED | Vercel Hobby eligibility confirmed; awaiting deployment verification |
-| Public smoke tests | BLOCKED | Awaiting production deployment |
-| Existing portfolio case study | BLOCKED | Awaiting case-study deployment |
+| Public GitHub repository and confirmed source | PASSED | [gargparth2003/shipyard08](https://github.com/gargparth2003/shipyard08) |
+| Eligible free public hosting | PASSED | [Public HTTPS alias](https://shipyard08.vercel.app) on verified Hobby plan |
+| Public smoke tests | PASSED | 23 Chromium checks on the public HTTPS deployment, including the five routes, releases, rollback, and mobile |
+| Existing portfolio case study | PASSED | [Public case study](https://parthgarg.vercel.app/projects/shipyard08) verified on mobile and desktop |
 | Actual screenshots | PASSED | [Screenshots](evidence/screenshots/) |
 | LinkedIn launch post and resume bullets | PASSED | [Launch package](launch/) |
 | Mandatory cost | PASSED | INR 0 infrastructure spend. Cloud references remain unapplied. |

@@ -17,35 +17,36 @@ INFO[0002] Starting node 'k3d-shipyard08-lab-server-0'
 INFO[0009] All agents already running.
 INFO[0009] All helpers already running.
 INFO[0009] Injecting records for hostAliases (incl. host.k3d.internal) and for 2 network members into CoreDNS configmap...
-INFO[0011] Cluster 'shipyard08-lab' created successfully!
-INFO[0011] You can now use it like this:
+INFO[0015] Cluster 'shipyard08-lab' created successfully!
+INFO[0015] You can now use it like this:
 export KUBECONFIG=$(k3d kubeconfig write shipyard08-lab)
 kubectl cluster-info
-Kubernetes control plane is running at https://0.0.0.0:49782
+Kubernetes control plane is running at https://127.0.0.1:50327
+CoreDNS is running at https://127.0.0.1:50327/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
 
 To further debug and diagnose cluster problems, use 'kubectl cluster-info dump'.
 namespace/shipyard08-lab created
 INFO[0000] Importing image(s) into cluster 'shipyard08-lab'
 INFO[0000] Saving 3 image(s) from runtime...
-INFO[0003] Importing images into nodes...
-INFO[0003] Importing images from tarball '/k3d/images/k3d-shipyard08-lab-images-20261213020529.tar' into node 'k3d-shipyard08-lab-server-0'...
-INFO[0005] Removing the tarball(s) from image volume...
-INFO[0006] Removing k3d-tools node...
-INFO[0006] Successfully imported image(s)
-INFO[0006] Successfully imported 3 image(s) into 1 cluster(s)
+INFO[0005] Importing images into nodes...
+INFO[0005] Importing images from tarball '/k3d/images/k3d-shipyard08-lab-images-20261213020850.tar' into node 'k3d-shipyard08-lab-server-0'...
+INFO[0009] Removing the tarball(s) from image volume...
+INFO[0010] Removing k3d-tools node...
+INFO[0010] Successfully imported image(s)
+INFO[0010] Successfully imported 3 image(s) into 1 cluster(s)
 ==> Linting infra/helm/sample-api
 [INFO] Chart.yaml: icon is recommended
 
 1 chart(s) linted, 0 chart(s) failed
 Release "sample-api" does not exist. Installing it now.
 NAME: sample-api
-LAST DEPLOYED: Sun Dec 13 02:05:36 2026
+LAST DEPLOYED: Sun Dec 13 02:09:01 2026
 NAMESPACE: shipyard08-lab
 STATUS: deployed
 REVISION: 1
 DESCRIPTION: Install complete
 TEST SUITE: None
-true
+{"status":"ready","version":"v1"}
 deployment.apps/sample-api image updated
 Waiting for deployment "sample-api" rollout to finish: 1 out of 2 new replicas have been updated...
 Waiting for deployment "sample-api" rollout to finish: 1 out of 2 new replicas have been updated...
@@ -54,23 +55,24 @@ Waiting for deployment "sample-api" rollout to finish: 1 old replicas are pendin
 Waiting for deployment "sample-api" rollout to finish: 1 old replicas are pending termination...
 Waiting for deployment "sample-api" rollout to finish: 1 old replicas are pending termination...
 deployment "sample-api" successfully rolled out
-Healthy v2 rollout ms: 2291
-true
+Healthy v2 rollout ms: 3885
+{"status":"ready","version":"v2"}
 deployment.apps/sample-api image updated
 Waiting for deployment "sample-api" rollout to finish: 1 out of 2 new replicas have been updated...
 error: timed out waiting for the condition
 LAST SEEN   TYPE      REASON      OBJECT                            MESSAGE
-0s          Warning   Unhealthy   pod/sample-api-5bdc798c6f-94xdq   Readiness probe failed: HTTP probe failed with statuscode: 503
+18s         Warning   Unhealthy   pod/sample-api-5bdc798c6f-fcp5z   Readiness probe failed: Get "http://10.42.0.9:8080/readyz": dial tcp 10.42.0.9:8080: connect: connection refused
+1s          Warning   Unhealthy   pod/sample-api-5bdc798c6f-fcp5z   Readiness probe failed: HTTP probe failed with statuscode: 503
 NAME                          READY   STATUS    RESTARTS   AGE   IP          NODE                          NOMINATED NODE   READINESS GATES
-sample-api-5bdc798c6f-94xdq   0/1     Running   0          19s   10.42.0.8   k3d-shipyard08-lab-server-0   <none>           <none>
-sample-api-79c86c5857-5sf9n   1/1     Running   0          21s   10.42.0.7   k3d-shipyard08-lab-server-0   <none>           <none>
-sample-api-79c86c5857-d86m7   1/1     Running   0          22s   10.42.0.4   k3d-shipyard08-lab-server-0   <none>           <none>
+sample-api-5bdc798c6f-fcp5z   0/1     Running   0          19s   10.42.0.9   k3d-shipyard08-lab-server-0   <none>           <none>
+sample-api-79c86c5857-6mhdm   1/1     Running   0          20s   10.42.0.8   k3d-shipyard08-lab-server-0   <none>           <none>
+sample-api-79c86c5857-vxxjp   1/1     Running   0          23s   10.42.0.7   k3d-shipyard08-lab-server-0   <none>           <none>
 deployment.apps/sample-api rolled back
 deployment "sample-api" successfully rolled out
-Rollback to v2 ms: 487
-true
+Rollback to v2 ms: 302
+{"status":"ready","version":"v2"}
 NAME         READY   UP-TO-DATE   AVAILABLE   AGE
-sample-api   2/2     2            2           33s
+sample-api   2/2     2            2           35s
 Kubernetes lab verified v1, v2, unhealthy readiness, and restored v2.
 INFO[0000] Deleting cluster 'shipyard08-lab'
 INFO[0000] Deleting cluster network 'k3d-shipyard08-lab'

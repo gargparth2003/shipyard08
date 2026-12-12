@@ -5,7 +5,7 @@ import { scenarios } from '../engine/runtime'
 import { PipelineStages, PolicyResults } from '../components/release-dialogs'
 import { Badge, Empty, External, Heading, Panel, Status } from '../components/ui'
 
-type Evidence = { run: number | null; commit: string | null; verifiedAt: string | null; conclusion: string | null; url: string; checks: string[] }
+type Evidence = { run: number | null; commit: string | null; verifiedAt: string | null; conclusion: string | null; url: string; checks: string[]; artifact?: number }
 const actionsUrl = 'https://github.com/gargparth2003/shipyard08/actions'
 
 export default function Pipelines() {
@@ -40,6 +40,7 @@ export default function Pipelines() {
         <div className="split-heading"><External href={evidence.url}>Run {evidence.run}</External><Status value={evidence.conclusion === 'success' ? 'Passed' : 'Failed'} /></div>
         <p><GitBranch size={15} /> Commit <code>{evidence.commit?.slice(0, 12)}</code> · Verified {evidence.verifiedAt}</p>
         <ul>{evidence.checks.map(check => <li key={check}>{check}</li>)}</ul>
+        {Number.isSafeInteger(evidence.artifact) && <p><External href={`${evidence.url}/artifacts/${evidence.artifact}`}>Build and test artifact</External></p>}
       </div> : <div className="ci-empty"><Workflow size={20} /><div><strong>Awaiting verified CI evidence</strong><p>Open GitHub Actions to review repository workflows and run history.</p></div></div>}
     </Panel>
     {release && <Panel title="Security gate decisions" description="Evaluated against the synthetic workload manifest" action={<ShieldCheck className="dim" size={19} />}><PolicyResults release={release} /></Panel>}

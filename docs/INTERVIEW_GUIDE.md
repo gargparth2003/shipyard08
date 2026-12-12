@@ -36,7 +36,7 @@ Read `src/engine/model.ts`, `runtime.ts`, `strategies.ts`, and `policy.ts` first
 32. **What is an error budget?** An SLO leaves an allowed quantity of bad events. Shipyard gates on observations, and does not implement a long-window burn-rate system.
 33. **How does incident handling work?** Detection creates a record with the symptoms and recovery action. An operator can acknowledge it, verify a recovery, and review the timeline.
 34. **What does automatic rollback restore?** The previous observed workload snapshot, including version, readiness, and slot. The failed rollback fixture requires operator recovery.
-35. **What did the real rollback prove?** The bad Pod failed readiness with HTTP 503. Kubernetes kept two prior replicas ready and restored v2 after undo in 487 ms in that lab run.
+35. **What did the real rollback prove?** The bad Pod failed readiness with HTTP 503. Kubernetes kept two prior replicas ready and restored v2 after undo in 302 ms in that lab run.
 36. **What do the DORA-style metrics cover?** Frequency, change lead time, change failure rate, and recovery use session records. They do not represent a production team’s delivery performance.
 37. **How are state transitions enforced?** Each release action uses the transition map in `runtime.ts` and emits an event. Terminal states remain immutable; retries use fresh IDs.
 38. **How is idempotency handled?** Duplicate starts on an active release return safely and repeated cancellation stops immediately. A manual rollback requires the targeted release to still be active.

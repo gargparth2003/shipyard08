@@ -1,0 +1,36 @@
+
+> shipyard08@1.0.0 test:e2e
+> playwright test --workers=2
+
+
+Running 23 tests using 2 workers
+
+(node:83970) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:83969) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/workspace.spec.ts:14:1 › healthy release writes pipeline and history (5.2s)
+  ✓   2 tests/e2e/workspace.spec.ts:24:1 › configured rolling replicas are applied to the simulated workload (5.9s)
+  ✓   3 tests/e2e/workspace.spec.ts:37:1 › canary retries no failed traffic step and automatically rolls back (4.3s)
+  ✓   4 tests/e2e/workspace.spec.ts:47:1 › blue-green promotion waits for approval and changes active traffic (4.8s)
+  ✓   6 tests/e2e/workspace.spec.ts:68:1 › policy denial blocks downstream workload mutation (2.8s)
+  ✓   5 tests/e2e/workspace.spec.ts:58:1 › rejected production approval keeps pipeline promotion cancelled (4.1s)
+  ✓   8 tests/e2e/workspace.spec.ts:90:1 › cancelling an active run prevents further execution (1.6s)
+  ✓   7 tests/e2e/workspace.spec.ts:77:1 › gitops shows actual field drift then reconciles it (1.7s)
+  ✓  10 tests/e2e/workspace.spec.ts:115:1 › versioned drafts survive browser reload (2.1s)
+  ✓   9 tests/e2e/workspace.spec.ts:99:1 › incident acknowledgment and operator recovery resolve a failed rollback (4.2s)
+  ✓  11 tests/e2e/workspace.spec.ts:126:1 › engineering CI links to the requested repository and pipeline stages are selectable (2.1s)
+  ✓  13 tests/e2e/workspace.spec.ts:146:1 › keyboard opens the release form and dismisses the approval dialog with focus restored (4.1s)
+  ✓  14 tests/e2e/workspace.spec.ts:163:1 › malformed import gives a validation error and preserves the workspace (935ms)
+  ✓  15 tests/e2e/workspace.spec.ts:175:1 › release notes render as text and the browser sends only same-origin requests (1.3s)
+  ✓  12 tests/e2e/workspace.spec.ts:133:1 › mobile navigation reaches five pages and can run a release (8.4s)
+  ✓  17 tests/e2e/workspace.spec.ts:211:3 › all primary routes fit the 1440px viewport (3.2s)
+  ✓  18 tests/e2e/workspace.spec.ts:211:3 › all primary routes fit the 1280px viewport (3.1s)
+  ✓  16 tests/e2e/workspace.spec.ts:194:1 › axe covers all five pages and core modal surfaces (10.5s)
+  ✓  19 tests/e2e/workspace.spec.ts:211:3 › all primary routes fit the 1024px viewport (4.2s)
+  ✓  20 tests/e2e/workspace.spec.ts:211:3 › all primary routes fit the 768px viewport (4.6s)
+  ✓  21 tests/e2e/workspace.spec.ts:211:3 › all primary routes fit the 390px viewport (4.3s)
+  ✓  23 tests/e2e/workspace.spec.ts:224:1 › configuration incident recovery reconciles the environment (1.3s)
+  ✓  22 tests/e2e/workspace.spec.ts:211:3 › all primary routes fit the 360px viewport (3.7s)
+
+  23 passed (45.4s)

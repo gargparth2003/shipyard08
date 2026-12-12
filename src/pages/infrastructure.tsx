@@ -84,7 +84,7 @@ export default function Infrastructure() {
       <div className="reference-banner"><FileCode2 size={18} /><div><strong>Reference architectures</strong><p>Terraform configurations illustrate three provider designs. Cloud resources are undeployed.</p></div></div>
       <div className="cloud-grid">{providerCards.map(provider => <Panel title={provider.title} description={provider.detail} key={provider.slug} action={<Badge tone={provider.tone}>{provider.short}</Badge>}>
         <div className="cloud-nodes">{provider.nodes.map((node, index) => <div key={node}>{index > 0 && <ArrowRight size={14} />}<span>{node}</span></div>)}</div>
-        <div className="panel-footer"><External href={`${repo}/tree/main/infra/${provider.slug}`}>Terraform configuration</External><Badge>Reference only</Badge></div>
+        <div className="panel-footer"><External href={`${repo}/tree/main/infra/${provider.slug}`}>Terraform configuration</External><Badge>Terraform validated</Badge></div>
       </Panel>)}</div>
       <Panel title="Local infrastructure" description="Run the real sample app in an isolated Docker or k3d lab."><div className="panel-footer"><External href={`${repo}/blob/main/docs/LOCAL_KUBERNETES_LAB.md`}>Lab instructions</External><External href={`${repo}/tree/main/infra/helm/sample-api`}>Helm chart</External></div></Panel>
     </>}

@@ -1,0 +1,31 @@
+{
+  "measuredAt": "2026-12-12T20:44:12.165Z",
+  "url": "https://shipyard08.vercel.app",
+  "browser": "160.0.8195.19",
+  "scope": "One browser demonstration per strategy, with 150 ms ticks and operator approval delay where applicable.",
+  "runs": [
+    {
+      "version": "1.3.0",
+      "strategy": "blue-green",
+      "state": "Completed",
+      "durationMs": 3103,
+      "observedSamples": 2
+    },
+    {
+      "version": "1.4.1",
+      "strategy": "canary",
+      "state": "Rolled back",
+      "durationMs": 2362,
+      "recoveryMs": 150,
+      "observedSamples": 2
+    },
+    {
+      "version": "1.4.0",
+      "strategy": "rolling",
+      "state": "Completed",
+      "durationMs": 3563,
+      "observedSamples": 7
+    }
+  ],
+  "browserErrors": []
+}

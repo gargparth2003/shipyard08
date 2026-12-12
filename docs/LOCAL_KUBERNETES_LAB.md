@@ -14,9 +14,9 @@ The Docker script builds v1, v2, and an unhealthy fixture and probes the v1 read
 | Container health | `ready`, v1 |
 | Runtime user | UID 10001 |
 | Helm lint and install | Passed |
-| Healthy rollout | v2, 2,291 ms |
+| Healthy rollout | v2, 3,885 ms |
 | Unhealthy readiness | HTTP 503, new pod unready, two old pods ready |
-| Rollback | v2, 487 ms |
+| Rollback | v2, 302 ms |
 | Final availability | 2 of 2 ready |
 
 The measured durations span image-update or undo commands through rollout completion, with images already loaded. See the [Docker](evidence/docker-lab.txt) and [Kubernetes](evidence/kubernetes-lab.txt) transcripts.

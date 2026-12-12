@@ -1,4 +1,4 @@
-import { mkdir, readFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
 const origin = process.env.SHIPYARD_TEST_URL ?? 'http://127.0.0.1:4173'
@@ -8,6 +8,9 @@ const browser = await chromium.launch()
 try {
   const context = await browser.newContext({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 })
   const page = await context.newPage()
+  const errors = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('console', entry => { if (entry.type() === 'error') errors.push(entry.text()) })
   const capture = (name, options = {}) => page.screenshot({ path: `${output}/${name}.png`, animations: 'disabled', ...options })
   const detail = () => page.getByRole('dialog', { name: /^Release v/ })
   const state = value => detail().locator('.detail-status').getByText(value, { exact: true }).waitFor()
@@ -60,6 +63,27 @@ try {
   await page.goto(origin)
   await page.getByRole('heading', { name: 'Overview', level: 1 }).waitFor()
   await capture('mobile')
+
+  if (process.env.SHIPYARD_TIMINGS_PATH) {
+    const runs = await page.evaluate(() => {
+      const session = JSON.parse(sessionStorage.getItem('shipyard08:session:1') ?? '{}')
+      return session.releases.filter(release => !release.sample && release.started !== undefined && release.ended !== undefined)
+        .map(release => ({
+          version: release.input.version,
+          strategy: release.input.strategy,
+          state: release.state,
+          durationMs: release.ended - release.started,
+          recoveryMs: release.recoveredIn,
+          observedSamples: release.telemetry.length,
+        }))
+    })
+    await writeFile(process.env.SHIPYARD_TIMINGS_PATH, JSON.stringify({
+      measuredAt: new Date().toISOString(), url: origin, browser: browser.version(),
+      scope: 'One browser demonstration per strategy, with 150 ms ticks and operator approval delay where applicable.',
+      runs, browserErrors: errors,
+    }, null, 2) + '\n')
+  }
+  if (errors.length) throw new Error(`Browser console errors: ${errors.join('; ')}`)
 
   if (process.env.SHIPYARD_SOCIAL_PREVIEW === '1') {
     const screenshot = (await readFile(`${output}/overview.png`)).toString('base64')

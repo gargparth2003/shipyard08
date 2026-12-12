@@ -6,7 +6,7 @@
 
 A cloud-native release engineering control plane by Parth Garg. Shipyard exercises the decisions between a Git commit and a healthy workload. Run a release, inspect the policy and health decisions, and see how the previous revision is restored when a candidate fails.
 
-[Repository automation](https://github.com/gargparth2003/shipyard08/actions) · [Architecture](docs/ARCHITECTURE.md) · [Local lab](docs/LOCAL_KUBERNETES_LAB.md) · [Acceptance ledger](docs/ACCEPTANCE.md)
+[Live demo](https://shipyard08.vercel.app) · [Portfolio case study](https://parthgarg.vercel.app/projects/shipyard08) · [Repository automation](https://github.com/gargparth2003/shipyard08/actions) · [Architecture](docs/ARCHITECTURE.md) · [Local lab](docs/LOCAL_KUBERNETES_LAB.md) · [Acceptance ledger](docs/ACCEPTANCE.md)
 
 ![The Shipyard overview showing environment readiness and session-derived release history](docs/evidence/screenshots/overview.png)
 
@@ -47,10 +47,10 @@ flowchart LR
 
 ## Engineering evidence
 
-- The k3d lab measured a **2.291 s** healthy v2 rollout and **487 ms** rollback after an unhealthy fixture returned HTTP 503. Service checks verified v1, v2, and the restored v2. [Command transcript](docs/evidence/kubernetes-lab.txt)
+- The k3d lab measured a **3.885 s** healthy v2 rollout and **302 ms** rollback after an unhealthy fixture returned HTTP 503. Service checks verified v1, v2, and the restored v2. [Command transcript](docs/evidence/kubernetes-lab.txt)
 - Docker built the three fixture images. The running v1 container passed readiness and version checks and ran as UID 10001. [Docker evidence](docs/evidence/docker-lab.txt)
 - Terraform formatting and validation passed for AWS, Azure, and GCP reference configurations. Helm and Kubernetes behavior were exercised in the local lab. [Terraform evidence](docs/evidence/terraform-validation.txt)
-- The verification workflow runs builds, tests, browser and accessibility coverage, security scans, and infrastructure checks. [Workflow](.github/workflows/verification.yml)
+- The verification workflow runs builds, tests, browser and accessibility coverage, security scans, and infrastructure checks. The verified run passed all three jobs. [Hosted run](https://github.com/gargparth2003/shipyard08/actions/runs/49023598011) · [Workflow](.github/workflows/verification.yml)
 - The pure-engine benchmark ran 10, 100, and 500 releases. [Benchmark conditions and measurements](docs/BENCHMARKS.md)
 
 ## Boundaries
