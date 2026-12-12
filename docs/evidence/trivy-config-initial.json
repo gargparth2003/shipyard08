@@ -1,0 +1,219 @@
+[
+  {
+    "target": "Dockerfile",
+    "successes": 27,
+    "failures": []
+  },
+  {
+    "target": "gitops/argocd-reference.yaml",
+    "successes": 61,
+    "failures": []
+  },
+  {
+    "target": "gitops/base/sample-api.yaml",
+    "successes": 97,
+    "failures": [
+      {
+        "id": "KSV-0020",
+        "title": "Runs with UID <= 10000",
+        "severity": "LOW",
+        "message": "Container 'sample-api' of Deployment 'sample-api' should set 'securityContext.runAsUser' > 10000"
+      },
+      {
+        "id": "KSV-0021",
+        "title": "Runs with GID <= 10000",
+        "severity": "LOW",
+        "message": "Container 'sample-api' of Deployment 'sample-api' should set 'securityContext.runAsGroup' > 10000"
+      },
+      {
+        "id": "KSV-0110",
+        "title": "Workloads in the default namespace",
+        "severity": "LOW",
+        "message": "deployment sample-api in default namespace should set metadata.namespace to a non-default namespace"
+      },
+      {
+        "id": "KSV-0125",
+        "title": "Restrict container images to trusted registries",
+        "severity": "MEDIUM",
+        "message": "Container sample-api in deployment sample-api (namespace: default) uses an image from an untrusted registry."
+      }
+    ]
+  },
+  {
+    "target": "infra/aws",
+    "successes": 77,
+    "failures": []
+  },
+  {
+    "target": "infra/aws/main.tf",
+    "successes": 0,
+    "failures": [
+      {
+        "id": "AWS-0017",
+        "title": "CloudWatch log groups should be encrypted using CMK",
+        "severity": "LOW",
+        "message": "Log group is not encrypted."
+      },
+      {
+        "id": "AWS-0033",
+        "title": "ECR Repository should use customer managed keys to allow more control",
+        "severity": "LOW",
+        "message": "Repository is not encrypted using KMS."
+      },
+      {
+        "id": "AWS-0053",
+        "title": "Load balancer is exposed to the internet.",
+        "severity": "HIGH",
+        "message": "Load balancer is exposed publicly."
+      },
+      {
+        "id": "AWS-0099",
+        "title": "Missing description for security group.",
+        "severity": "LOW",
+        "message": "Security group explicitly uses the default description."
+      },
+      {
+        "id": "AWS-0099",
+        "title": "Missing description for security group.",
+        "severity": "LOW",
+        "message": "Security group explicitly uses the default description."
+      },
+      {
+        "id": "AWS-0099",
+        "title": "Missing description for security group.",
+        "severity": "LOW",
+        "message": "Security group explicitly uses the default description."
+      },
+      {
+        "id": "AWS-0124",
+        "title": "Missing description for security group rule.",
+        "severity": "LOW",
+        "message": "Security group rule does not have a description."
+      },
+      {
+        "id": "AWS-0124",
+        "title": "Missing description for security group rule.",
+        "severity": "LOW",
+        "message": "Security group rule does not have a description."
+      },
+      {
+        "id": "AWS-0124",
+        "title": "Missing description for security group rule.",
+        "severity": "LOW",
+        "message": "Security group rule does not have a description."
+      },
+      {
+        "id": "AWS-0124",
+        "title": "Missing description for security group rule.",
+        "severity": "LOW",
+        "message": "Security group rule does not have a description."
+      },
+      {
+        "id": "AWS-0124",
+        "title": "Missing description for security group rule.",
+        "severity": "LOW",
+        "message": "Security group rule does not have a description."
+      },
+      {
+        "id": "AWS-0124",
+        "title": "Missing description for security group rule.",
+        "severity": "LOW",
+        "message": "Security group rule does not have a description."
+      },
+      {
+        "id": "AWS-0178",
+        "title": "VPC Flow Logs is a feature that enables you to capture information about the IP traffic going to and from network interfaces in your VPC. After you've created a flow log, you can view and retrieve its data in Amazon CloudWatch Logs. It is recommended that VPC Flow Logs be enabled for packet \"Rejects\" for VPCs.",
+        "severity": "MEDIUM",
+        "message": "VPC does not have VPC Flow Logs enabled."
+      }
+    ]
+  },
+  {
+    "target": "infra/azure",
+    "successes": 53,
+    "failures": []
+  },
+  {
+    "target": "infra/gcp",
+    "successes": 49,
+    "failures": []
+  },
+  {
+    "target": "infra/gcp/main.tf",
+    "successes": 0,
+    "failures": [
+      {
+        "id": "GCP-0029",
+        "title": "VPC flow logs should be enabled for all subnetworks",
+        "severity": "LOW",
+        "message": "Subnetwork does not have VPC flow logs enabled."
+      },
+      {
+        "id": "GCP-0076",
+        "title": "Google Compute Subnetwork Logging Disabled",
+        "severity": "MEDIUM",
+        "message": "Subnetwork does not have flow logs enabled."
+      }
+    ]
+  },
+  {
+    "target": "infra/helm/sample-api/templates/workload.yaml",
+    "successes": 97,
+    "failures": [
+      {
+        "id": "KSV-0020",
+        "title": "Runs with UID <= 10000",
+        "severity": "LOW",
+        "message": "Container 'sample-api' of Deployment 'sample-api' should set 'securityContext.runAsUser' > 10000"
+      },
+      {
+        "id": "KSV-0021",
+        "title": "Runs with GID <= 10000",
+        "severity": "LOW",
+        "message": "Container 'sample-api' of Deployment 'sample-api' should set 'securityContext.runAsGroup' > 10000"
+      },
+      {
+        "id": "KSV-0110",
+        "title": "Workloads in the default namespace",
+        "severity": "LOW",
+        "message": "deployment sample-api in default namespace should set metadata.namespace to a non-default namespace"
+      },
+      {
+        "id": "KSV-0125",
+        "title": "Restrict container images to trusted registries",
+        "severity": "MEDIUM",
+        "message": "Container sample-api in deployment sample-api (namespace: default) uses an image from an untrusted registry."
+      }
+    ]
+  },
+  {
+    "target": "infra/kubernetes/sample-api.yaml",
+    "successes": 97,
+    "failures": [
+      {
+        "id": "KSV-0020",
+        "title": "Runs with UID <= 10000",
+        "severity": "LOW",
+        "message": "Container 'sample-api' of Deployment 'sample-api' should set 'securityContext.runAsUser' > 10000"
+      },
+      {
+        "id": "KSV-0021",
+        "title": "Runs with GID <= 10000",
+        "severity": "LOW",
+        "message": "Container 'sample-api' of Deployment 'sample-api' should set 'securityContext.runAsGroup' > 10000"
+      },
+      {
+        "id": "KSV-0110",
+        "title": "Workloads in the default namespace",
+        "severity": "LOW",
+        "message": "deployment sample-api in default namespace should set metadata.namespace to a non-default namespace"
+      },
+      {
+        "id": "KSV-0125",
+        "title": "Restrict container images to trusted registries",
+        "severity": "MEDIUM",
+        "message": "Container sample-api in deployment sample-api (namespace: default) uses an image from an untrusted registry."
+      }
+    ]
+  }
+]

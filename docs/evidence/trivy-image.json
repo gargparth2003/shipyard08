@@ -1,0 +1,15 @@
+{
+  "schema": 2,
+  "image": "shipyard08/sample-api:v1",
+  "os": {
+    "Family": "alpine",
+    "Name": "3.25.0"
+  },
+  "targets": [
+    {
+      "target": "shipyard08/sample-api:v1 (alpine 3.25.0)",
+      "type": "alpine",
+      "findings": []
+    }
+  ]
+}

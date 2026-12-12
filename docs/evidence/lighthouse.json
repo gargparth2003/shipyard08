@@ -1,0 +1,11 @@
+{
+  "version": "13.8.0",
+  "url": "http://127.0.0.1:4173/",
+  "formFactor": "mobile",
+  "throttling": "simulate",
+  "performance": 0.8,
+  "accessibility": 1,
+  "lcpMs": 753.9695999999999,
+  "tbtMs": 860.4924,
+  "cls": 0
+}

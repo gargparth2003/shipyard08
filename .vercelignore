@@ -1,0 +1,13 @@
+.git
+.github
+docs
+infra
+gitops
+tests
+test-results
+playwright-report
+scripts
+sample-app
+Dockerfile
+docker-compose.yml
+portfolio

@@ -1,0 +1,105 @@
+[
+  {
+    "target": "Dockerfile",
+    "successes": 27,
+    "failures": []
+  },
+  {
+    "target": "gitops/argocd-reference.yaml",
+    "successes": 61,
+    "failures": []
+  },
+  {
+    "target": "gitops/base/sample-api.yaml",
+    "successes": 99,
+    "failures": [
+      {
+        "id": "KSV-0110",
+        "title": "Workloads in the default namespace",
+        "severity": "LOW",
+        "message": "deployment sample-api in default namespace should set metadata.namespace to a non-default namespace"
+      },
+      {
+        "id": "KSV-0125",
+        "title": "Restrict container images to trusted registries",
+        "severity": "MEDIUM",
+        "message": "Container sample-api in deployment sample-api (namespace: default) uses an image from an untrusted registry."
+      }
+    ]
+  },
+  {
+    "target": "infra/aws",
+    "successes": 80,
+    "failures": []
+  },
+  {
+    "target": "infra/aws/main.tf",
+    "successes": 0,
+    "failures": [
+      {
+        "id": "AWS-0017",
+        "title": "CloudWatch log groups should be encrypted using CMK",
+        "severity": "LOW",
+        "message": "Log group is not encrypted."
+      },
+      {
+        "id": "AWS-0033",
+        "title": "ECR Repository should use customer managed keys to allow more control",
+        "severity": "LOW",
+        "message": "Repository is not encrypted using KMS."
+      },
+      {
+        "id": "AWS-0178",
+        "title": "VPC Flow Logs is a feature that enables you to capture information about the IP traffic going to and from network interfaces in your VPC. After you've created a flow log, you can view and retrieve its data in Amazon CloudWatch Logs. It is recommended that VPC Flow Logs be enabled for packet \"Rejects\" for VPCs.",
+        "severity": "MEDIUM",
+        "message": "VPC does not have VPC Flow Logs enabled."
+      }
+    ]
+  },
+  {
+    "target": "infra/azure",
+    "successes": 53,
+    "failures": []
+  },
+  {
+    "target": "infra/gcp",
+    "successes": 51,
+    "failures": []
+  },
+  {
+    "target": "infra/helm/sample-api/templates/workload.yaml",
+    "successes": 99,
+    "failures": [
+      {
+        "id": "KSV-0110",
+        "title": "Workloads in the default namespace",
+        "severity": "LOW",
+        "message": "deployment sample-api in default namespace should set metadata.namespace to a non-default namespace"
+      },
+      {
+        "id": "KSV-0125",
+        "title": "Restrict container images to trusted registries",
+        "severity": "MEDIUM",
+        "message": "Container sample-api in deployment sample-api (namespace: default) uses an image from an untrusted registry."
+      }
+    ]
+  },
+  {
+    "target": "infra/kubernetes/sample-api.yaml",
+    "successes": 99,
+    "failures": [
+      {
+        "id": "KSV-0110",
+        "title": "Workloads in the default namespace",
+        "severity": "LOW",
+        "message": "deployment sample-api in default namespace should set metadata.namespace to a non-default namespace"
+      },
+      {
+        "id": "KSV-0125",
+        "title": "Restrict container images to trusted registries",
+        "severity": "MEDIUM",
+        "message": "Container sample-api in deployment sample-api (namespace: default) uses an image from an untrusted registry."
+      }
+    ]
+  }
+]

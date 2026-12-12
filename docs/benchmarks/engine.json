@@ -1,0 +1,133 @@
+{
+  "collectedAt": "2026-12-12T20:30:36.031Z",
+  "machine": {
+    "platform": "darwin",
+    "arch": "arm64",
+    "os": "25.5.0",
+    "cpu": "Apple M4",
+    "node": "v26.13.1"
+  },
+  "scope": "Unpaced single-process engine calls with independent sessions. No browser or infrastructure workload.",
+  "runs": [
+    {
+      "sampleSize": 10,
+      "wallMs": 1.6058,
+      "outcomes": {
+        "Failed": 1,
+        "Completed": 8,
+        "Rolled back": 1
+      },
+      "completionRate": 0.8,
+      "policyRejections": 1,
+      "heapStartBytes": 11094592,
+      "peakObservedHeapBytes": 12192456,
+      "timings": {
+        "lifecycle": {
+          "sampleSize": 10,
+          "meanMs": 0.1302,
+          "p95Ms": 0.1814
+        },
+        "pipelineTick": {
+          "sampleSize": 198,
+          "meanMs": 0.0042,
+          "p95Ms": 0.0139
+        },
+        "health": {
+          "sampleSize": 10,
+          "meanMs": 0.0049,
+          "p95Ms": 0.0242
+        },
+        "reconcile": {
+          "sampleSize": 10,
+          "meanMs": 0.0067,
+          "p95Ms": 0.0134
+        },
+        "rollback": {
+          "sampleSize": 1,
+          "meanMs": 0.0076,
+          "p95Ms": 0.0076
+        }
+      }
+    },
+    {
+      "sampleSize": 100,
+      "wallMs": 10.5142,
+      "outcomes": {
+        "Failed": 10,
+        "Completed": 80,
+        "Rolled back": 10
+      },
+      "completionRate": 0.8,
+      "policyRejections": 10,
+      "heapStartBytes": 12236960,
+      "peakObservedHeapBytes": 14602680,
+      "timings": {
+        "lifecycle": {
+          "sampleSize": 100,
+          "meanMs": 0.0834,
+          "p95Ms": 0.1332
+        },
+        "pipelineTick": {
+          "sampleSize": 1980,
+          "meanMs": 0.0029,
+          "p95Ms": 0.0081
+        },
+        "health": {
+          "sampleSize": 100,
+          "meanMs": 0.0015,
+          "p95Ms": 0.0027
+        },
+        "reconcile": {
+          "sampleSize": 100,
+          "meanMs": 0.0053,
+          "p95Ms": 0.0076
+        },
+        "rollback": {
+          "sampleSize": 10,
+          "meanMs": 0.0058,
+          "p95Ms": 0.0105
+        }
+      }
+    },
+    {
+      "sampleSize": 500,
+      "wallMs": 34.6678,
+      "outcomes": {
+        "Failed": 50,
+        "Completed": 400,
+        "Rolled back": 50
+      },
+      "completionRate": 0.8,
+      "policyRejections": 50,
+      "heapStartBytes": 12491752,
+      "peakObservedHeapBytes": 19182808,
+      "timings": {
+        "lifecycle": {
+          "sampleSize": 500,
+          "meanMs": 0.0526,
+          "p95Ms": 0.0729
+        },
+        "pipelineTick": {
+          "sampleSize": 9900,
+          "meanMs": 0.0017,
+          "p95Ms": 0.0058
+        },
+        "health": {
+          "sampleSize": 500,
+          "meanMs": 0.0009,
+          "p95Ms": 0.0018
+        },
+        "reconcile": {
+          "sampleSize": 500,
+          "meanMs": 0.0036,
+          "p95Ms": 0.0048
+        },
+        "rollback": {
+          "sampleSize": 50,
+          "meanMs": 0.0026,
+          "p95Ms": 0.004
+        }
+      }
+    }
+  ]
+}

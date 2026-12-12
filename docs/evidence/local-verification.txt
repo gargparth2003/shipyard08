@@ -1,0 +1,78 @@
+
+> shipyard08@1.0.0 verify
+> npm run lint && npm test && npm run build && npm run test:e2e
+
+
+> shipyard08@1.0.0 lint
+> eslint .
+
+
+> shipyard08@1.0.0 test
+> vitest run
+
+
+ RUN  v4.1.12 .
+
+
+ Test Files  3 passed (3)
+      Tests  20 passed (20)
+   Start at  02:08:32
+   Duration  376ms (transform 167ms, setup 0ms, import 352ms, tests 151ms, environment 0ms)
+
+
+> shipyard08@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 2276 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                           0.90 kB │ gzip:   0.46 kB
+dist/assets/index-DGO4ujVr.css           28.54 kB │ gzip:   6.99 kB
+dist/assets/search-CKQSabDM.js            0.16 kB │ gzip:   0.16 kB
+dist/assets/pipelines-CQYUY4Cd.js         3.20 kB │ gzip:   1.46 kB
+dist/assets/releases-srAF7f0r.js          4.10 kB │ gzip:   1.49 kB
+dist/assets/infrastructure-CB-qnsfS.js   13.72 kB │ gzip:   4.46 kB
+dist/assets/index-BZbC8scE.js           381.32 kB │ gzip: 115.50 kB
+dist/assets/operations-fn18vIWk.js      421.03 kB │ gzip: 119.68 kB
+
+✓ built in 264ms
+
+> shipyard08@1.0.0 test:e2e
+> playwright test
+
+
+Running 23 tests using 3 workers
+
+(node:83086) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:83088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:83087) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/workspace.spec.ts:37:1 › canary retries no failed traffic step and automatically rolls back (3.5s)
+  ✓   2 tests/e2e/workspace.spec.ts:14:1 › healthy release writes pipeline and history (4.5s)
+  ✓   3 tests/e2e/workspace.spec.ts:24:1 › configured rolling replicas are applied to the simulated workload (6.1s)
+  ✓   4 tests/e2e/workspace.spec.ts:47:1 › blue-green promotion waits for approval and changes active traffic (3.6s)
+  ✓   7 tests/e2e/workspace.spec.ts:77:1 › gitops shows actual field drift then reconciles it (647ms)
+  ✓   5 tests/e2e/workspace.spec.ts:58:1 › rejected production approval keeps pipeline promotion cancelled (3.2s)
+  ✓   8 tests/e2e/workspace.spec.ts:90:1 › cancelling an active run prevents further execution (372ms)
+  ✓   6 tests/e2e/workspace.spec.ts:68:1 › policy denial blocks downstream workload mutation (2.2s)
+  ✓  11 tests/e2e/workspace.spec.ts:126:1 › engineering CI links to the requested repository and pipeline stages are selectable (501ms)
+  ✓  10 tests/e2e/workspace.spec.ts:115:1 › versioned drafts survive browser reload (1.0s)
+  ✓   9 tests/e2e/workspace.spec.ts:99:1 › incident acknowledgment and operator recovery resolve a failed rollback (3.2s)
+  ✓  14 tests/e2e/workspace.spec.ts:163:1 › malformed import gives a validation error and preserves the workspace (439ms)
+  ✓  15 tests/e2e/workspace.spec.ts:175:1 › release notes render as text and the browser sends only same-origin requests (616ms)
+  ✓  13 tests/e2e/workspace.spec.ts:146:1 › keyboard opens the release form and dismisses the approval dialog with focus restored (3.3s)
+  ✓  17 tests/e2e/workspace.spec.ts:211:3 › all primary routes fit the 1440px viewport (2.1s)
+  ✓  12 tests/e2e/workspace.spec.ts:133:1 › mobile navigation reaches five pages and can run a release (7.4s)
+  ✓  18 tests/e2e/workspace.spec.ts:211:3 › all primary routes fit the 1280px viewport (2.1s)
+  ✓  19 tests/e2e/workspace.spec.ts:211:3 › all primary routes fit the 1024px viewport (2.1s)
+  ✓  20 tests/e2e/workspace.spec.ts:211:3 › all primary routes fit the 768px viewport (2.0s)
+  ✓  21 tests/e2e/workspace.spec.ts:211:3 › all primary routes fit the 390px viewport (2.0s)
+  ✓  22 tests/e2e/workspace.spec.ts:211:3 › all primary routes fit the 360px viewport (1.9s)
+  ✓  23 tests/e2e/workspace.spec.ts:224:1 › configuration incident recovery reconciles the environment (689ms)
+  ✓  16 tests/e2e/workspace.spec.ts:194:1 › axe covers all five pages and core modal surfaces (10.2s)
+
+  23 passed (23.6s)

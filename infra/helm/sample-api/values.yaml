@@ -1,0 +1,13 @@
+replicaCount: 2
+image:
+  repository: shipyard08/sample-api
+  tag: v1
+  pullPolicy: Never
+environment: local
+resources:
+  requests:
+    cpu: 25m
+    memory: 32Mi
+  limits:
+    cpu: 200m
+    memory: 128Mi

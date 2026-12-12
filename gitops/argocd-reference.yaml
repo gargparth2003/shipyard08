@@ -1,0 +1,15 @@
+# Local reference. Requires Argo CD and a namespace-scoped AppProject with source and destination allowlists.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: shipyard08-development
+  namespace: argocd
+spec:
+  project: shipyard08
+  source:
+    repoURL: https://github.com/gargparth2003/shipyard08.git
+    targetRevision: v1.0.0
+    path: gitops/environments/development
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: shipyard08-development

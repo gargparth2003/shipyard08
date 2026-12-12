@@ -1,0 +1,118 @@
+name: Shipyard verification
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      verify_public:
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  application:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify
+      - name: Check public demo
+        if: inputs.verify_public == true
+        env:
+          SHIPYARD_TEST_URL: https://shipyard08.vercel.app
+        run: npm run test:e2e
+      - name: Package versioned build
+        run: |
+          npm sbom --omit=dev --sbom-format=cyclonedx > sbom.cdx.json
+          tar -czf shipyard08-static.tar.gz -C dist .
+          sha256sum shipyard08-static.tar.gz > SHA256SUMS
+          node -e 'console.log(JSON.stringify({commit:process.env.GITHUB_SHA,run:process.env.GITHUB_RUN_ID,ref:process.env.GITHUB_REF,verifiedAt:new Date().toISOString()},null,2))' > build-evidence.json
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: shipyard08-${{ github.sha }}
+          path: |
+            shipyard08-static.tar.gz
+            SHA256SUMS
+            sbom.cdx.json
+            build-evidence.json
+            test-results/playwright.json
+          if-no-files-found: error
+          retention-days: 14
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run test:security
+      - name: Scan Git history for secrets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          scan_dir="$(mktemp -d)"
+          gh release download v8.30.1 -R gitleaks/gitleaks -D "$scan_dir" -p gitleaks_8.30.1_linux_x64.tar.gz -p gitleaks_8.30.1_checksums.txt
+          (cd "$scan_dir" && awk '/  gitleaks_8.30.1_linux_x64.tar.gz$/ {print}' gitleaks_8.30.1_checksums.txt | sha256sum -c -)
+          tar -xzf "$scan_dir/gitleaks_8.30.1_linux_x64.tar.gz" -C "$scan_dir" gitleaks
+          "$scan_dir/gitleaks" git . --redact
+      - uses: aquasecurity/setup-trivy@81e514348e19b6112ce2a7e3ecbafe19c1e1f567
+        with:
+          version: v0.77.0
+      - name: Scan deployment configuration and image
+        run: |
+          trivy config --severity HIGH,CRITICAL --exit-code 1 --format json --output trivy-config.json Dockerfile
+          trivy config --format json --output trivy-reference.json infra
+          docker build -t shipyard08/sample-api:ci .
+          trivy image --scanners vuln --severity HIGH,CRITICAL --exit-code 1 --format json --output trivy-image.json shipyard08/sample-api:ci
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: security-evidence
+          path: trivy-*.json
+          retention-days: 14
+  infrastructure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e
+        with:
+          terraform_version: 1.17.2
+          terraform_wrapper: false
+      - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4
+        with:
+          version: v4.3.2
+      - uses: azure/setup-kubectl@776406bce94f63e41d621b960d78ee25c8b76ede
+        with:
+          version: v1.35.5
+      - run: |
+          terraform fmt -check -recursive infra
+          for provider in aws azure gcp; do
+            terraform -chdir="infra/$provider" init -backend=false -input=false
+            terraform -chdir="infra/$provider" validate
+          done
+      - run: |
+          helm lint infra/helm/sample-api
+          helm template sample-api infra/helm/sample-api | diff - infra/kubernetes/sample-api.yaml
+          for path in gitops/environments/*; do kubectl kustomize "$path" > /dev/null; done
